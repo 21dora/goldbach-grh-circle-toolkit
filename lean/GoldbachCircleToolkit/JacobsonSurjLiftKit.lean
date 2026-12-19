@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Crescent12138. All rights reserved.
+Copyright (c) 2026 21dora. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: verified against the goldbach-proofs research desk (lemma L-goldbach-gas-nakayama-surj-lift).
+Authors: 21dora (verified against the goldbach-proofs research desk, lemma L-goldbach-gas-nakayama-surj-lift).
 -/
 
 import Mathlib
@@ -142,7 +142,7 @@ theorem exists_surjective_lift {A B : Type} [CommRing A] [CommRing B] [Algebra A
     obtain ⟨z, hz⟩ := (tensorEquivQuot (M := M) hsurj).surjective y
     obtain ⟨x, hx⟩ := hΦ_surj z
     exact ⟨x, by simp [hΨ, hx, hz]⟩
-  haveI : Module.Projective A (Fin r → A) := Module.Projective.of_basis (Pi.basisFun A (Fin r))
+  have : Module.Projective A (Fin r → A) := Module.Projective.of_basis (Pi.basisFun A (Fin r))
   obtain ⟨s, hs⟩ := Module.projective_lifting_property
     (Submodule.mkQ (I • (⊤ : Submodule A M))) Ψ (Submodule.mkQ_surjective _)
   have hs_apply : ∀ x, Submodule.Quotient.mk (s x) = Ψ x := by
